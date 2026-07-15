@@ -10,7 +10,7 @@
       "name": "smart-todo-flow",
       "description": "Smart TODO state machine for AI coding sessions",
       "version": "2.2.0",
-      "source": "./"
+      "source": "./plugins/claude/smart-todo-flow"
     }
   ]
 }

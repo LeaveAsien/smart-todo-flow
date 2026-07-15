@@ -1,0 +1,35 @@
+{
+  "name": "smart-todo-flow",
+  "version": "2.2.0",
+  "description": "Lightweight state-machine for task management, chaining PLAN.md → TODO.md → CHANGELOG.md",
+  "author": {
+    "name": "LeaveAsien",
+    "email": "leavea.for.ytb@gmail.com",
+    "url": "https://github.com/LeaveAsien"
+  },
+  "repository": "https://github.com/LeaveAsien/smart-todo-flow",
+  "license": "MIT",
+  "keywords": [
+    "todo",
+    "task-management",
+    "state-machine",
+    "workflow",
+    "plan",
+    "changelog"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Smart TODO Flow",
+    "shortDescription": "PLAN → TODO → CHANGELOG workflow",
+    "longDescription": "A lightweight state-machine plugin for planning, resuming, and recording AI coding work.",
+    "developerName": "LeaveAsien",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Generate or resume TODO.md from PLAN.md and keep CHANGELOG.md updated."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "smart-todo-flow",
+  "interface": {
+    "displayName": "Smart TODO Flow"
+  },
+  "plugins": [
+    {
+      "name": "smart-todo-flow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex/smart-todo-flow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
