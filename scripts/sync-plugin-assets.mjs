@@ -9,6 +9,12 @@ const mappings = [
   ['shared/skills/todo/SKILL.md', 'plugins/codex/smart-todo-flow/skills/todo/SKILL.md'],
   ['shared/skills/handoff/SKILL.md', 'plugins/claude/smart-todo-flow/skills/handoff/SKILL.md'],
   ['shared/skills/handoff/SKILL.md', 'plugins/codex/smart-todo-flow/skills/handoff/SKILL.md'],
+  ['shared/hooks/todo-state.js', 'plugins/claude/smart-todo-flow/hooks/lib/todo-state.js'],
+  ['shared/hooks/todo-state.js', 'plugins/codex/smart-todo-flow/hooks/lib/todo-state.js'],
+  ['shared/hooks/session-context.js', 'plugins/claude/smart-todo-flow/hooks/lib/session-context.js'],
+  ['shared/hooks/session-context.js', 'plugins/codex/smart-todo-flow/hooks/lib/session-context.js'],
+  ['shared/hooks/changelog-reminder.js', 'plugins/claude/smart-todo-flow/hooks/lib/changelog-reminder.js'],
+  ['shared/hooks/changelog-reminder.js', 'plugins/codex/smart-todo-flow/hooks/lib/changelog-reminder.js'],
 ];
 
 const args = process.argv.slice(2);

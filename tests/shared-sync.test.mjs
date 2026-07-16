@@ -15,6 +15,15 @@ const mappings = [
   ['shared/skills/handoff/SKILL.md', 'plugins/codex/smart-todo-flow/skills/handoff/SKILL.md'],
 ];
 
+const hookMappings = [
+  ['shared/hooks/todo-state.js', 'plugins/claude/smart-todo-flow/hooks/lib/todo-state.js'],
+  ['shared/hooks/todo-state.js', 'plugins/codex/smart-todo-flow/hooks/lib/todo-state.js'],
+  ['shared/hooks/session-context.js', 'plugins/claude/smart-todo-flow/hooks/lib/session-context.js'],
+  ['shared/hooks/session-context.js', 'plugins/codex/smart-todo-flow/hooks/lib/session-context.js'],
+  ['shared/hooks/changelog-reminder.js', 'plugins/claude/smart-todo-flow/hooks/lib/changelog-reminder.js'],
+  ['shared/hooks/changelog-reminder.js', 'plugins/codex/smart-todo-flow/hooks/lib/changelog-reminder.js'],
+];
+
 const forbiddenSharedTerms = [
   'Claude',
   'Codex',
@@ -78,6 +87,14 @@ test('generated skills match their canonical shared sources', () => {
     assert.ok(fs.existsSync(at(source)), `canonical skill should exist: ${source}`);
     assert.ok(fs.existsSync(at(generated)), `generated skill should exist: ${generated}`);
     assert.equal(fs.readFileSync(at(generated), 'utf8'), fs.readFileSync(at(source), 'utf8'));
+  }
+});
+
+test('generated hook libraries match their canonical shared sources', () => {
+  for (const [source, generated] of hookMappings) {
+    assert.ok(fs.existsSync(at(source)), `canonical hook should exist: ${source}`);
+    assert.ok(fs.existsSync(at(generated)), `generated hook should exist: ${generated}`);
+    assert.equal(fs.readFileSync(at(generated)).equals(fs.readFileSync(at(source))), true);
   }
 });
 

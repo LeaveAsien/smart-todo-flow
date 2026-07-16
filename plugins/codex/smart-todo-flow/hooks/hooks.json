@@ -1,0 +1,43 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${PLUGIN_ROOT}/hooks/runners/session-start.js"],
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "apply_patch|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${PLUGIN_ROOT}/hooks/runners/changelog-remind.js"],
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${PLUGIN_ROOT}/hooks/runners/todo-status.js"],
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
