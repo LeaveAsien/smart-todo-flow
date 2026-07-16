@@ -20,6 +20,12 @@ function makeProject() {
   return directory;
 }
 
+function makeProjectWithUnreadableTodo() {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'smart-todo-flow-hooks-'));
+  fs.mkdirSync(path.join(directory, 'TODO.md'));
+  return directory;
+}
+
 function runRunner(platform, runner, input, options = {}) {
   const runnerPath = at('plugins', platform, 'smart-todo-flow', 'hooks', 'runners', `${runner}.js`);
   assert.ok(fs.existsSync(runnerPath), `${platform} runner should exist: ${runner}`);
@@ -173,4 +179,63 @@ test('Codex hooks config uses Node runners rooted at PLUGIN_ROOT', () => {
     assert.deepEqual(hook.args, [`\${PLUGIN_ROOT}/hooks/runners/${runner}`]);
   }
   assert.equal(config.hooks.PostToolUse[0].matcher, 'apply_patch|write_file');
+});
+
+test('session-start runners fail open when TODO.md cannot be read as a file', () => {
+  for (const platform of ['claude', 'codex']) {
+    const project = makeProjectWithUnreadableTodo();
+    const input = platform === 'codex' ? { cwd: project } : {};
+    const env = platform === 'claude'
+      ? { CLAUDE_PROJECT_DIR: project }
+      : { CLAUDE_PROJECT_DIR: '' };
+
+    assert.equal(runRunner(platform, 'session-start', input, { env }), '');
+  }
+});
+
+test('todo-status runners fail open when TODO.md cannot be read as a file', () => {
+  for (const platform of ['claude', 'codex']) {
+    const project = makeProjectWithUnreadableTodo();
+    const input = platform === 'codex'
+      ? { cwd: project, prompt: 'todo-status' }
+      : { prompt: 'todo-status' };
+    const env = platform === 'claude'
+      ? { CLAUDE_PROJECT_DIR: project }
+      : { CLAUDE_PROJECT_DIR: '' };
+
+    assert.equal(runRunner(platform, 'todo-status', input, { env }), '');
+  }
+});
+
+test('changelog runners ignore completion-like text outside the actual edit input', () => {
+  const project = makeProject();
+  const cases = [
+    {
+      platform: 'claude',
+      input: {
+        tool_name: 'Edit',
+        tool_input: {
+          file_path: path.join(project, 'README.md'),
+          old_string: 'old',
+          new_string: '- [ ] example',
+        },
+        tool_response: 'Unrelated metadata mentions TODO.md and [x].',
+      },
+      env: { CLAUDE_PROJECT_DIR: project },
+    },
+    {
+      platform: 'codex',
+      input: {
+        cwd: project,
+        tool_name: 'apply_patch',
+        tool_input: { patch: '*** Update File: README.md\n- old\n+ [ ] example' },
+        metadata: { note: 'Unrelated metadata mentions TODO.md and [x].' },
+      },
+      env: { CLAUDE_PROJECT_DIR: '' },
+    },
+  ];
+
+  for (const { platform, input, env } of cases) {
+    assert.equal(runRunner(platform, 'changelog-remind', input, { env }), '');
+  }
 });

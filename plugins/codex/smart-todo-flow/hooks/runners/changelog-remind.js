@@ -11,6 +11,18 @@ try {
   process.exit(0);
 }
 
-if (shouldRemindChangelog(JSON.stringify(input))) {
+const toolInput = input && typeof input.tool_input === 'object' && input.tool_input
+  ? input.tool_input
+  : {};
+const normalizedEditText = [
+  toolInput.file_path,
+  toolInput.path,
+  toolInput.patch,
+  toolInput.content,
+]
+  .filter((value) => typeof value === 'string')
+  .join('\n');
+
+if (shouldRemindChangelog(normalizedEditText)) {
   process.stdout.write('[smart-todo-flow] TODO item completed — ensure CHANGELOG.md is updated.');
 }

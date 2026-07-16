@@ -19,8 +19,13 @@ if (!/todo-status/i.test(String(input.prompt || ''))) {
 
 const projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
 const todoFile = path.join(projectDir, 'TODO.md');
-const reason = fs.existsSync(todoFile)
-  ? formatDetailedStatus(parseTodo(fs.readFileSync(todoFile, 'utf8')))
-  : 'No active TODO.';
+let reason = 'No active TODO.';
+if (fs.existsSync(todoFile)) {
+  try {
+    reason = formatDetailedStatus(parseTodo(fs.readFileSync(todoFile, 'utf8')));
+  } catch {
+    process.exit(0);
+  }
+}
 
 process.stdout.write(JSON.stringify({ decision: 'block', reason }));

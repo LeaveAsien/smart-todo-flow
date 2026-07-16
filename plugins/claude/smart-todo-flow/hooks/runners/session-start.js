@@ -16,7 +16,11 @@ if (!fs.existsSync(todoFile) && !fs.existsSync(planFile)) {
 
 let status = '';
 if (fs.existsSync(todoFile)) {
-  status = formatSessionStatus(parseTodo(fs.readFileSync(todoFile, 'utf8')));
+  try {
+    status = formatSessionStatus(parseTodo(fs.readFileSync(todoFile, 'utf8')));
+  } catch {
+    process.exit(0);
+  }
 }
 
 const rules = buildRules();
