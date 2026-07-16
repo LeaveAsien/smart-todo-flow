@@ -1,5 +1,9 @@
 ## 项目管理
 
+> 仅用于手动安装 fallback。通过 Codex 插件安装时，Codex 包自己的
+> SessionStart hook 会注入等价的常驻规则，因此不要把本模板作为额外插件
+> 安装步骤重复粘贴。
+
 本项目用三份文档管理任务流程：
 
 | 文档 | 定位 | 更新时机 |
@@ -18,5 +22,10 @@
 
 ### Codex 注意事项
 
-- Codex 不运行 Claude Code plugin hooks。若要在非 `/todo` 会话中保持常驻行为，请把这些规则保留在 `AGENTS.md` / `AGENT.md`。
-- 完整工作流建议同时安装两个 Codex skill：`codex/todo/` 负责任务状态，`codex/handoff/` 负责会话交接。
+- 手动 fallback 不包含 hooks，因此需要把这些常驻规则保留在
+  `AGENTS.md` / `AGENT.md`。
+- 从 `plugins/codex/smart-todo-flow/skills/` 复制两个完整 skill 目录：
+  `todo` 负责任务状态，`handoff` 负责会话交接。保留
+  `references/runtime.md` 和 `agents/openai.yaml`。
+- Codex 插件包拥有自己的 hooks。插件安装时批准这些定义，并新建 thread，
+  以可靠加载已安装的 skills 和 hooks。

@@ -25,6 +25,15 @@ test('repository root is a catalog root, not a plugin root', () => {
   assert.equal(fs.existsSync(at('.claude-plugin', 'plugin.json')), false);
   assert.ok(fs.existsSync(at('.claude-plugin', 'marketplace.json')));
   assert.ok(fs.existsSync(at('.agents', 'plugins', 'marketplace.json')));
+  assert.equal(fs.existsSync(at('skills', 'todo')), false);
+  assert.equal(fs.existsSync(at('skills', 'handoff')), false);
+  assert.equal(fs.existsSync(at('hooks')), false);
+  assert.equal(fs.existsSync(at('codex', 'todo')), false);
+  assert.equal(fs.existsSync(at('codex', 'handoff')), false);
+  assert.ok(fs.existsSync(at('claude', 'claude-md-template.md')));
+  assert.ok(fs.existsSync(at('claude', 'claude-md-template.zh-CN.md')));
+  assert.ok(fs.existsSync(at('codex', 'agents-md-template.md')));
+  assert.ok(fs.existsSync(at('codex', 'agents-md-template.zh-CN.md')));
 });
 
 test('marketplaces point to their isolated plugin packages', () => {

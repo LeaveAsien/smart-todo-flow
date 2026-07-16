@@ -1,5 +1,9 @@
 ## Project Management
 
+> Manual-install fallback only. A Claude Code plugin installation injects
+> equivalent always-on rules through the Claude package's own SessionStart
+> hook, so do not paste this template as an additional plugin setup step.
+
 This project uses three documents to manage the task workflow:
 
 | Document | Role | When to update |
@@ -14,3 +18,11 @@ This project uses three documents to manage the task workflow:
 - After completing a TODO item → immediately append to CHANGELOG.md; group related changes under the same heading
 - CHANGELOG format: `## YYYY-MM-DD (batch summary)` + `- <verb> <description>`
 - For detailed TODO state management (generation, resuming, phase flow), see `/todo`
+- For session handoff, use `/handoff` to generate `HANDOFF.md` with pending
+  decisions, design rationale, and context that would be lost between sessions
+
+Manual fallback installs do not include hooks. Copy the complete `todo` and
+`handoff` skill directories from
+`plugins/claude/smart-todo-flow/skills/`, including each
+`references/runtime.md`, and keep these rules in the target project's
+`CLAUDE.md`.

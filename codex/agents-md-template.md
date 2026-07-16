@@ -1,5 +1,9 @@
 ## Project Management
 
+> Manual-install fallback only. A Codex plugin installation injects equivalent
+> always-on rules through the Codex package's own SessionStart hook, so do not
+> paste this template as an additional plugin setup step.
+
 This project uses three documents to manage the task workflow. Paste these rules into the target project's Codex `AGENTS.md` or `AGENT.md`:
 
 | Document | Role | When to update |
@@ -18,5 +22,12 @@ This project uses three documents to manage the task workflow. Paste these rules
 
 ### Codex Notes
 
-- Codex does not run Claude Code plugin hooks. Keep these always-on workflow rules in `AGENTS.md` / `AGENT.md` for behavior outside active `/todo` sessions.
-- Install both Codex skills when using the full workflow: `codex/todo/` for task state and `codex/handoff/` for session handoff.
+- Manual fallback installs do not include hooks. Keep these always-on workflow
+  rules in `AGENTS.md` / `AGENT.md`.
+- Copy both complete skill directories from
+  `plugins/codex/smart-todo-flow/skills/`: `todo` for task state and
+  `handoff` for session handoff. Preserve `references/runtime.md` and
+  `agents/openai.yaml`.
+- The Codex plugin package has its own hooks. Approve those definitions during
+  plugin installation and start a new thread so the installed skills and hooks
+  are discovered reliably.
