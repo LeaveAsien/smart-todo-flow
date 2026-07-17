@@ -25,7 +25,8 @@
 - 手动 fallback 不包含 hooks，因此需要把这些常驻规则保留在
   `AGENTS.md` / `AGENT.md`。
 - 从 `plugins/codex/smart-todo-flow/skills/` 复制两个完整 skill 目录：
-  `todo` 负责任务状态，`handoff` 负责会话交接。保留
-  `references/runtime.md` 和 `agents/openai.yaml`。
+  `todo` 负责任务状态，`handoff` 负责会话交接。保留 TODO 的
+  `references/runtime.md` 和两个 `agents/openai.yaml`；`handoff` 的正文
+  规则是自包含的。
 - Codex 插件包拥有自己的 hooks。插件安装时批准这些定义，并新建 thread，
   以可靠加载已安装的 skills 和 hooks。

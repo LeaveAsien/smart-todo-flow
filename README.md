@@ -98,8 +98,9 @@ name is smart-todo-flow, which is the name after @ in the install command.
 ### Manual fallback
 
 Manual installation is available when the host plugin marketplace cannot be
-used. Copy each **whole skill directory** so references/runtime.md and other
-support files remain beside SKILL.md.
+used. Copy each **whole skill directory** so its support files remain beside
+SKILL.md. The `todo` skill includes a host runtime adapter; `handoff` is
+self-contained.
 
 Claude Code source directories:
 
@@ -116,7 +117,7 @@ Codex source directories:
 - [plugins/codex/smart-todo-flow/skills/handoff](plugins/codex/smart-todo-flow/skills/handoff/)
 
 Copy them to ~/.codex/skills/todo and ~/.codex/skills/handoff. Copying the whole
-directories preserves references/runtime.md and Codex agents/openai.yaml.
+directories preserves the TODO runtime adapter and Codex agents/openai.yaml.
 Then paste the [Codex project-rules template](codex/agents-md-template.md) into
 the target project's AGENTS.md or AGENT.md.
 

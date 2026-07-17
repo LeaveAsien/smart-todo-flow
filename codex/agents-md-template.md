@@ -26,8 +26,8 @@ This project uses three documents to manage the task workflow. Paste these rules
   rules in `AGENTS.md` / `AGENT.md`.
 - Copy both complete skill directories from
   `plugins/codex/smart-todo-flow/skills/`: `todo` for task state and
-  `handoff` for session handoff. Preserve `references/runtime.md` and
-  `agents/openai.yaml`.
+  `handoff` for session handoff. Preserve the TODO `references/runtime.md` and
+  both `agents/openai.yaml` files; `handoff` is otherwise self-contained.
 - The Codex plugin package has its own hooks. Approve those definitions during
   plugin installation and start a new thread so the installed skills and hooks
   are discovered reliably.

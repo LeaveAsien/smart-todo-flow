@@ -15,10 +15,6 @@ Default to **conversation context only**: what was discussed, committed, decided
 
 Only read external sources such as `git log`, `TODO.md`, `PLAN.md`, and `git status` when conversation context is insufficient. For example, read them when handoff is requested at the start of a session to capture prior state.
 
-## Runtime Integration
-
-Read `references/runtime.md` when it exists for session-specific context guidance. Use it only to interpret the current session; the written `HANDOFF.md` remains the durable handoff artifact.
-
 # Generating HANDOFF.md
 
 ## Sections
@@ -117,4 +113,3 @@ Provide one to three brief, actionable bullets:
 - Keep it short and reference `TODO.md`, `CHANGELOG.md`, or git instead of repeating them
 - Prioritize `待决定` and `关键上下文`; if both are empty, prompt the user to consider what the next session should know
 - Add the session date and topic below the heading: `> 本次会话：YYYY-MM-DD · topic`
-- Keep session-specific behavior in `references/runtime.md`, not in the canonical skill

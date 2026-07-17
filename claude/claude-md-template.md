@@ -23,6 +23,6 @@ This project uses three documents to manage the task workflow:
 
 Manual fallback installs do not include hooks. Copy the complete `todo` and
 `handoff` skill directories from
-`plugins/claude/smart-todo-flow/skills/`, including each
-`references/runtime.md`, and keep these rules in the target project's
-`CLAUDE.md`.
+`plugins/claude/smart-todo-flow/skills/`; the `todo` directory includes its
+`references/runtime.md`, while `handoff` is self-contained. Keep these rules in
+the target project's `CLAUDE.md`.

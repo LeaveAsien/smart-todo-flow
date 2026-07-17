@@ -92,8 +92,8 @@ codex plugin add smart-todo-flow@smart-todo-flow
 ### 手动 fallback
 
 宿主无法使用 plugin marketplace 时，可以手动安装。必须复制每个
-**完整 skill 目录**，让 references/runtime.md 等支持文件与 SKILL.md 保持在
-一起。
+**完整 skill 目录**，让支持文件与 SKILL.md 保持在一起。`todo` skill 包含
+宿主 runtime adapter；`handoff` 是自包含的。
 
 Claude Code 源目录：
 
@@ -110,7 +110,7 @@ Codex 源目录：
 - [plugins/codex/smart-todo-flow/skills/handoff](plugins/codex/smart-todo-flow/skills/handoff/)
 
 将它们分别复制到 ~/.codex/skills/todo 和 ~/.codex/skills/handoff。复制完整
-目录会同时保留 references/runtime.md 和 Codex agents/openai.yaml。然后把
+目录会同时保留 TODO runtime adapter 和 Codex agents/openai.yaml。然后把
 [Codex 项目规则模板](codex/agents-md-template.zh-CN.md) 粘贴到目标项目的
 AGENTS.md 或 AGENT.md。
 

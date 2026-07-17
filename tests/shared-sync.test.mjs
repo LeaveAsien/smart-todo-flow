@@ -71,15 +71,12 @@ const requiredSemantics = {
     'only after the user confirms',
     'current session',
     'next session',
-    'references/runtime.md',
   ],
 };
 
 const runtimeAdapters = [
   'plugins/claude/smart-todo-flow/skills/todo/references/runtime.md',
-  'plugins/claude/smart-todo-flow/skills/handoff/references/runtime.md',
   'plugins/codex/smart-todo-flow/skills/todo/references/runtime.md',
-  'plugins/codex/smart-todo-flow/skills/handoff/references/runtime.md',
 ];
 
 test('generated skills match their canonical shared sources', () => {
@@ -165,7 +162,20 @@ test('platform packages provide isolated runtime adapters', () => {
   assert.ok(createIndex >= 0, 'Claude runtime should create a task');
   assert.ok(inProgressIndex > createIndex, 'Claude runtime should mark the task in progress after creation');
   assert.ok(completedIndex > inProgressIndex, 'Claude runtime should complete the task after durable updates');
-  assert.match(fs.readFileSync(at(runtimeAdapters[2]), 'utf8'), /update_plan/);
+  assert.match(fs.readFileSync(at(runtimeAdapters[1]), 'utf8'), /update_plan/);
+});
+
+test('handoff skills are self-contained without runtime adapters', () => {
+  const canonical = fs.readFileSync(at('shared/skills/handoff/SKILL.md'), 'utf8');
+  assert.doesNotMatch(canonical, /references\/runtime\.md/);
+
+  for (const host of ['claude', 'codex']) {
+    assert.equal(
+      fs.existsSync(at(`plugins/${host}/smart-todo-flow/skills/handoff/references/runtime.md`)),
+      false,
+      `${host} handoff should not carry a redundant runtime adapter`,
+    );
+  }
 });
 
 test('Codex agent metadata lives only in the Codex package', () => {

@@ -23,5 +23,5 @@
 
 手动 fallback 不包含 hooks。请从
 `plugins/claude/smart-todo-flow/skills/` 复制完整的 `todo` 和 `handoff`
-skill 目录，包括各自的 `references/runtime.md`，并把这些规则保留在目标
-项目的 `CLAUDE.md` 中。
+skill 目录；`todo` 目录包含自己的 `references/runtime.md`，`handoff` 则是
+自包含的。并把这些规则保留在目标项目的 `CLAUDE.md` 中。
