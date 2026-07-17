@@ -2,13 +2,11 @@
 
 # Smart TODO Flow
 
-Smart TODO Flow 用三份普通 Markdown 文件，帮助 Claude Code 和 Codex
-持续管理跨会话工作：
+Smart TODO Flow 用三份普通 Markdown 文件，帮助 Claude Code 和 Codex 持续管理跨会话工作：
 
 **PLAN.md → TODO.md → CHANGELOG.md**
 
-它记录项目方向、下一步行动和已完成变更；另提供 handoff skill，保存不适合
-写进任务清单的决定与上下文。
+它记录项目方向、下一步行动和已完成变更；另提供 handoff skill，保存不适合写进任务清单的决定与上下文。
 
 ## 工作原理
 
@@ -24,13 +22,11 @@ Smart TODO Flow 用三份普通 Markdown 文件，帮助 Claude Code 和 Codex
 PLAN.md → /todo → 逐项执行 TODO.md → 更新 CHANGELOG.md → 下一阶段
 ~~~
 
-工作流支持阻塞、跳过、依赖关系、临时子任务、git 完成建议和跨会话交接。
-参见[完整示例](examples/README.zh-CN.md)。
+工作流支持阻塞、跳过、依赖关系、临时子任务、git 完成建议和跨会话交接。参见[完整示例](examples/README.zh-CN.md)。
 
 ## 安装
 
-Smart TODO Flow 通过 marketplace 插件安装。一个插件同时包含 todo、handoff
-以及注入常驻工作流上下文所需的 hooks。
+Smart TODO Flow 通过 marketplace 插件安装。一个插件同时包含 todo、handoff 以及注入常驻工作流上下文所需的 hooks。
 
 ### Claude Code
 
@@ -39,8 +35,7 @@ claude plugin marketplace add LeaveAsien/smart-todo-flow
 claude plugin install smart-todo-flow@smart-todo-flow
 ~~~
 
-出现提示时批准插件 hooks。reload plugins 或新建 Claude Code 会话，然后尝试
-/todo 和 /handoff。
+出现提示时批准插件 hooks。reload plugins 或新建 Claude Code 会话，然后尝试 /todo 和 /handoff。
 
 ### Codex
 
@@ -49,22 +44,18 @@ codex plugin marketplace add LeaveAsien/smart-todo-flow --ref master
 codex plugin add smart-todo-flow@smart-todo-flow
 ~~~
 
-使用当前环境已有的 Codex CLI；Codex Desktop 用户无需额外安装 CLI。批准插件
-hooks，新建 Codex thread，然后尝试 $todo 和 $handoff。
+使用当前环境已有的 Codex CLI；Codex Desktop 用户无需额外安装 CLI。批准插件 hooks，新建 Codex thread，然后尝试 $todo 和 $handoff。
 
 > 本地 hooks 需要 PATH 中存在 Node.js。
 
 ## 可复制给 Agent 的安装 Prompt
 
 ~~~text
-请在当前 Claude Code 或 Codex 环境中安装 Smart TODO Flow：
-https://github.com/LeaveAsien/smart-todo-flow
+请在当前 Claude Code 或 Codex 环境中安装 Smart TODO Flow：https://github.com/LeaveAsien/smart-todo-flow
 
-只使用仓库 README 中的 marketplace 插件安装方式，复用当前环境已有的 CLI。
-不要安装独立 skills，也不要修改项目的 CLAUDE.md、AGENTS.md 或 AGENT.md。
+只使用仓库 README 中的 marketplace 插件安装方式，复用当前环境已有的 CLI。不要安装独立 skills，也不要修改项目的 CLAUDE.md、AGENTS.md 或 AGENT.md。
 
-如果发现旧版 Smart TODO Flow，先列出准备删除的插件、marketplace 或旧 skill
-条目及其准确路径，等待我确认。不要改动无关插件或 skills。
+如果发现旧版 Smart TODO Flow，先列出准备删除的插件、marketplace 或旧 skill 条目及其准确路径，等待我确认。不要改动无关插件或 skills。
 
 安装后让我批准插件 hooks，新建会话或 thread，并验证 todo 和 handoff。
 ~~~
