@@ -137,6 +137,24 @@ test('canonical todo skill reuses injected project instructions before rereading
   assert.doesNotMatch(content, /Read context in this order:/);
 });
 
+test('canonical handoff skill offers ordered optional context recovery in one review', () => {
+  const content = fs.readFileSync(at('shared/skills/handoff/SKILL.md'), 'utf8');
+
+  assert.match(content, /^### 上下文恢复（可选）$/m);
+  assert.match(content, /^## 上下文恢复$/m);
+  assert.doesNotMatch(content, /^## 上下文恢复（可选）$/m);
+  assert.match(content, /Do not impose a fixed item limit/);
+  assert.match(content, /following them from top to bottom restores the working context/);
+  assert.match(content, /references cannot preserve the necessary implicit context/);
+  assert.match(content, /确认（标准版） \/ 确认并加恢复 \/ 修改草稿/);
+  assert.match(content, /确认（标准版） \/ 修改草稿/);
+  assert.match(content, /确认（带恢复版） \/ 修改草稿/);
+  assert.match(content, /without a valid recovery preview[^.\n]*recovery option/i);
+  assert.match(content, /same unchanged draft/);
+  assert.match(content, /modified draft[\s\S]{0,160}new confirmation round/i);
+  assert.match(content, /Do not show the full draft a second time/);
+});
+
 test('canonical skill frontmatter contains only name and description', () => {
   for (const source of Object.keys(requiredSemantics)) {
     assert.ok(fs.existsSync(at(source)), `canonical skill should exist: ${source}`);

@@ -71,7 +71,7 @@ codex plugin add smart-todo-flow@smart-todo-flow
 | 第 3 项阻塞了，因为…… | 记录阻塞任务及原因 |
 | 跳过第 4 项 | 记录跳过任务 |
 | 插入临时任务：…… | 添加临时子任务，不打断主线 |
-| /handoff 或 $handoff | 为下一会话准备 HANDOFF.md |
+| /handoff 或 $handoff | 为下一会话准备 HANDOFF.md，可选加入引用式上下文恢复路径 |
 | 清空 todo | 用户确认本轮结束后清空 TODO.md |
 
 任务状态：

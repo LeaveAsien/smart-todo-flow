@@ -71,7 +71,7 @@ After installation, ask me to approve the plugin hooks, start a new session or t
 | item 3 is blocked because... | Record a blocked item and its reason |
 | skip item 4 | Record a skipped item |
 | insert a temp task: ... | Add a temporary sub-task without losing the main line |
-| /handoff or $handoff | Prepare HANDOFF.md for the next session |
+| /handoff or $handoff | Prepare HANDOFF.md for the next session, with optional reference-based context recovery |
 | clear todo | Clear TODO.md after the user decides the round is finished |
 
 Task states:
