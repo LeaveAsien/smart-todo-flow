@@ -40,7 +40,7 @@ Each package owns its own manifest, hooks/hooks.json, hook runners, and skills.
 Claude Code runs the Claude package hooks; Codex runs the Codex package hooks.
 Neither package reaches into the other package at runtime. The repository root
 only holds marketplace/catalog metadata plus shared sources, build scripts,
-tests, examples, and manual-install templates.
+tests, and examples.
 
 ## Installation
 
@@ -94,36 +94,6 @@ codex plugin marketplace add. Do not pass a Git URL to that command. Approve
 the Codex package's hook definitions, start a new Codex thread, and verify
 /todo or Use $todo plus /handoff or Use $handoff. The marketplace's top-level
 name is smart-todo-flow, which is the name after @ in the install command.
-
-### Manual fallback
-
-Manual installation is available when the host plugin marketplace cannot be
-used. Copy each **whole skill directory** so its support files remain beside
-SKILL.md. The `todo` skill includes a host runtime adapter; `handoff` is
-self-contained.
-
-Claude Code source directories:
-
-- [plugins/claude/smart-todo-flow/skills/todo](plugins/claude/smart-todo-flow/skills/todo/)
-- [plugins/claude/smart-todo-flow/skills/handoff](plugins/claude/smart-todo-flow/skills/handoff/)
-
-Copy them to ~/.claude/skills/todo and ~/.claude/skills/handoff. Then paste the
-[Claude project-rules template](claude/claude-md-template.md) into the target
-project's CLAUDE.md.
-
-Codex source directories:
-
-- [plugins/codex/smart-todo-flow/skills/todo](plugins/codex/smart-todo-flow/skills/todo/)
-- [plugins/codex/smart-todo-flow/skills/handoff](plugins/codex/smart-todo-flow/skills/handoff/)
-
-Copy them to ~/.codex/skills/todo and ~/.codex/skills/handoff. Copying the whole
-directories preserves the TODO runtime adapter and Codex agents/openai.yaml.
-Then paste the [Codex project-rules template](codex/agents-md-template.md) into
-the target project's AGENTS.md or AGENT.md.
-
-The root [claude](claude/) and [codex](codex/) templates are manual fallback
-assets only. Plugin installs inject the equivalent always-on rules through
-their own SessionStart hooks.
 
 ## Upgrading from the legacy layout
 

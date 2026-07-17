@@ -30,10 +30,18 @@ test('repository root is a catalog root, not a plugin root', () => {
   assert.equal(fs.existsSync(at('hooks')), false);
   assert.equal(fs.existsSync(at('codex', 'todo')), false);
   assert.equal(fs.existsSync(at('codex', 'handoff')), false);
-  assert.ok(fs.existsSync(at('claude', 'claude-md-template.md')));
-  assert.ok(fs.existsSync(at('claude', 'claude-md-template.zh-CN.md')));
-  assert.ok(fs.existsSync(at('codex', 'agents-md-template.md')));
-  assert.ok(fs.existsSync(at('codex', 'agents-md-template.zh-CN.md')));
+  assert.equal(fs.existsSync(at('claude', 'claude-md-template.md')), false);
+  assert.equal(fs.existsSync(at('claude', 'claude-md-template.zh-CN.md')), false);
+  assert.equal(fs.existsSync(at('codex', 'agents-md-template.md')), false);
+  assert.equal(fs.existsSync(at('codex', 'agents-md-template.zh-CN.md')), false);
+});
+
+test('published documentation does not advertise manual skill installation', () => {
+  for (const readme of ['README.md', 'README.zh-CN.md']) {
+    const content = fs.readFileSync(at(readme), 'utf8');
+    assert.doesNotMatch(content, /manual fallback|manual installation|手动 fallback|手动安装/i);
+    assert.doesNotMatch(content, /\.claude\/skills|\.codex\/skills/i);
+  }
 });
 
 test('marketplaces point to their isolated plugin packages', () => {

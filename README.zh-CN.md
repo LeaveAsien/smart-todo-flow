@@ -37,7 +37,7 @@ HANDOFF.md，保存不适合写入 TODO.md 或 CHANGELOG.md 的会话上下文�
 每个包都拥有自己的 manifest、hooks/hooks.json、hook runners 和 skills。
 Claude Code 运行 Claude 包的 hooks；Codex 运行 Codex 包的 hooks。运行时，
 任何一包都不会引用另一包。仓库根目录只保存 marketplace/catalog 元数据、
-共享源码、构建脚本、测试、示例和手动安装模板。
+共享源码、构建脚本、测试和示例。
 
 ## 安装
 
@@ -88,34 +88,6 @@ codex plugin add smart-todo-flow@smart-todo-flow
 定义，新建 Codex thread，然后验证 /todo 或 使用 $todo，以及 /handoff 或
 使用 $handoff。marketplace 顶层 name 是 smart-todo-flow，因此安装命令中
 @ 后也使用这个名称。
-
-### 手动 fallback
-
-宿主无法使用 plugin marketplace 时，可以手动安装。必须复制每个
-**完整 skill 目录**，让支持文件与 SKILL.md 保持在一起。`todo` skill 包含
-宿主 runtime adapter；`handoff` 是自包含的。
-
-Claude Code 源目录：
-
-- [plugins/claude/smart-todo-flow/skills/todo](plugins/claude/smart-todo-flow/skills/todo/)
-- [plugins/claude/smart-todo-flow/skills/handoff](plugins/claude/smart-todo-flow/skills/handoff/)
-
-将它们分别复制到 ~/.claude/skills/todo 和 ~/.claude/skills/handoff，然后把
-[Claude 项目规则模板](claude/claude-md-template.zh-CN.md) 粘贴到目标项目的
-CLAUDE.md。
-
-Codex 源目录：
-
-- [plugins/codex/smart-todo-flow/skills/todo](plugins/codex/smart-todo-flow/skills/todo/)
-- [plugins/codex/smart-todo-flow/skills/handoff](plugins/codex/smart-todo-flow/skills/handoff/)
-
-将它们分别复制到 ~/.codex/skills/todo 和 ~/.codex/skills/handoff。复制完整
-目录会同时保留 TODO runtime adapter 和 Codex agents/openai.yaml。然后把
-[Codex 项目规则模板](codex/agents-md-template.zh-CN.md) 粘贴到目标项目的
-AGENTS.md 或 AGENT.md。
-
-仓库根部的 [claude](claude/) 和 [codex](codex/) 模板仅用于手动 fallback。
-插件安装时，由各自的 SessionStart hook 注入等价的常驻规则。
 
 ## 从旧发布布局升级
 
