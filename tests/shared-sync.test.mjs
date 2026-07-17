@@ -126,6 +126,20 @@ test('canonical skills preserve required workflow semantics', () => {
   }
 });
 
+test('canonical todo skill reuses injected project instructions before rereading files', () => {
+  const content = fs.readFileSync(at('shared/skills/todo/SKILL.md'), 'utf8');
+
+  assert.match(
+    content,
+    /Use project instructions already available in the current context\./,
+  );
+  assert.match(
+    content,
+    /Read the relevant instruction files only when that context is missing or insufficient\./,
+  );
+  assert.doesNotMatch(content, /Read context in this order:/);
+});
+
 test('canonical skill frontmatter contains only name and description', () => {
   for (const source of Object.keys(requiredSemantics)) {
     assert.ok(fs.existsSync(at(source)), `canonical skill should exist: ${source}`);

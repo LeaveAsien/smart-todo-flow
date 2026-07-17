@@ -90,11 +90,12 @@ If the adapter capability is unavailable, continue without the session mirror.
 
 ## Information Gathering
 
-Read context in this order:
+Use project instructions already available in the current context.
+Read the relevant instruction files only when that context is missing or insufficient.
+Then gather the remaining generation context:
 
-1. Project instruction files recognized by the current runtime
-2. `PLAN.md` for goals and phase planning
-3. Current code state, including `git status` and recent commits when git is available
+1. `PLAN.md` for goals and phase planning
+2. Current code state, including `git status` and recent commits when git is available
 
 ## When PLAN.md Does Not Exist
 
@@ -291,7 +292,7 @@ Focus on the current phase, its goals, constraints, prerequisites, and progressi
 
 ## Project Instruction Integration
 
-Project instruction files contain always-on rules such as writing changelog entries after changes and routing planning content to `PLAN.md`. This skill handles on-demand generation, status, resume, and phase flow.
+Use project instructions already supplied by the current runtime for always-on rules such as writing changelog entries after changes and routing planning content to `PLAN.md`. Read the underlying instruction files only when the supplied context is missing or insufficient. This skill handles on-demand generation, status, resume, and phase flow.
 
 # Important Rules
 
