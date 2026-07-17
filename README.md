@@ -2,171 +2,111 @@
 
 # Smart TODO Flow
 
-Smart TODO Flow gives Claude Code and Codex a lightweight, persistent execution
-memory built around **PLAN.md → TODO.md → CHANGELOG.md**. It keeps direction,
-next actions, and completed changes readable across sessions without replacing
-an issue tracker.
+Smart TODO Flow keeps long-running Claude Code and Codex work organized with
+three plain Markdown files:
+
+**PLAN.md → TODO.md → CHANGELOG.md**
+
+It remembers the project direction, the next concrete actions, and what changed
+across sessions. It also provides a handoff skill for decisions and context that
+do not belong in the task list.
 
 ## How it works
 
-| Document | Role | When to update |
-|----------|------|----------------|
-| PLAN.md | Goals, phases, and direction | When direction changes |
-| TODO.md | Concrete execution checklist | Generate with /todo; mark items as they resolve |
-| CHANGELOG.md | Incremental record of completed work | Append after each completed TODO item |
+| File | Purpose |
+|------|---------|
+| PLAN.md | Goals, phases, and direction |
+| TODO.md | The current execution checklist |
+| CHANGELOG.md | An incremental record of completed work |
 
-A typical cycle is:
+A typical cycle:
 
 ~~~text
-PLAN.md → /todo → TODO.md → implement items → CHANGELOG.md → next phase
+PLAN.md → /todo → work through TODO.md → update CHANGELOG.md → next phase
 ~~~
 
-The skill resumes unfinished work, tracks blocked and skipped items, supports
-temporary sub-tasks, and can generate HANDOFF.md for context that does not
-belong in TODO.md or CHANGELOG.md. See the
+The workflow supports blocked and skipped items, dependencies, temporary
+sub-tasks, git-aware completion suggestions, and cross-session handoff. See the
 [complete walkthrough](examples/README.md).
-
-## Distribution architecture
-
-This repository is a catalog and source repository, not a plugin package root.
-It contains two independently published plugin roots:
-
-| Host | Plugin root | Skills |
-|------|-------------|--------|
-| Claude Code | [plugins/claude/smart-todo-flow](plugins/claude/smart-todo-flow/) | [todo](plugins/claude/smart-todo-flow/skills/todo/SKILL.md), [handoff](plugins/claude/smart-todo-flow/skills/handoff/SKILL.md) |
-| Codex | [plugins/codex/smart-todo-flow](plugins/codex/smart-todo-flow/) | [todo](plugins/codex/smart-todo-flow/skills/todo/SKILL.md), [handoff](plugins/codex/smart-todo-flow/skills/handoff/SKILL.md) |
-
-Each package owns its own manifest, hooks/hooks.json, hook runners, and skills.
-Claude Code runs the Claude package hooks; Codex runs the Codex package hooks.
-Neither package reaches into the other package at runtime. The repository root
-only holds marketplace/catalog metadata plus shared sources, build scripts,
-tests, and examples.
 
 ## Installation
 
-### Claude Code plugin (recommended)
+Smart TODO Flow is installed as a marketplace plugin. The plugin includes both
+todo and handoff, plus the hooks required for always-on workflow context.
 
-Add the GitHub repository as a marketplace, then install the named plugin from
-that marketplace:
+### Claude Code
 
 ~~~bash
 claude plugin marketplace add LeaveAsien/smart-todo-flow
 claude plugin install smart-todo-flow@smart-todo-flow
 ~~~
 
-The Claude-only compatibility installer attempts to add the marketplace. If it
-is already configured or the add fails, the script refreshes that marketplace
-before installing; an unsuccessful refresh stops the installer:
+Approve the plugin hooks when prompted. Reload plugins or start a new Claude
+Code session, then try /todo and /handoff.
+
+### Codex
 
 ~~~bash
-curl -fsSL https://raw.githubusercontent.com/LeaveAsien/smart-todo-flow/master/install.sh | bash
-~~~
-
-Approve the Claude package's hook definitions when prompted. After installation,
-use /reload-plugins where available or start a new Claude Code session, then
-verify /todo and /handoff.
-
-The local status hook requires Node.js on PATH. Its UserPromptSubmit event can
-produce a local TODO snapshot when the host recognizes the status prompt; this
-is a hook capability, not a guaranteed standalone UI command in every client.
-
-### Codex plugin (recommended)
-
-For a non-default Codex marketplace, first clone the repository to a stable
-local path. Published instructions track the master branch:
-
-~~~bash
-git clone --branch master --single-branch https://github.com/LeaveAsien/smart-todo-flow.git "$HOME/.local/share/smart-todo-flow"
-codex plugin marketplace add "$HOME/.local/share/smart-todo-flow"
+codex plugin marketplace add LeaveAsien/smart-todo-flow --ref master
 codex plugin add smart-todo-flow@smart-todo-flow
 ~~~
 
-On Windows PowerShell, the same fixed-path flow is:
+Use the Codex CLI already provided by your environment; Codex Desktop users do
+not need to install another CLI. Approve the plugin hooks, start a new Codex
+thread, then try $todo and $handoff.
 
-~~~powershell
-git clone --branch master --single-branch https://github.com/LeaveAsien/smart-todo-flow.git "$HOME\.local\share\smart-todo-flow"
-codex plugin marketplace add "$HOME\.local\share\smart-todo-flow"
-codex plugin add smart-todo-flow@smart-todo-flow
+> The local hooks require Node.js on PATH.
+
+## Copyable agent prompt
+
+~~~text
+Install Smart TODO Flow for the current Claude Code or Codex environment from:
+https://github.com/LeaveAsien/smart-todo-flow
+
+Use only the marketplace plugin installation shown in the repository README.
+Reuse the CLI already available in the current environment. Do not install
+standalone skills and do not modify the project's CLAUDE.md, AGENTS.md, or
+AGENT.md.
+
+Before removing an older Smart TODO Flow installation, show me the exact plugin,
+marketplace, or legacy skill entries you plan to remove and wait for approval.
+Do not change unrelated plugins or skills.
+
+After installation, ask me to approve the plugin hooks, start a new session or
+thread, and verify todo and handoff.
 ~~~
-
-You may choose another stable clone path; pass the cloned **repository root** to
-codex plugin marketplace add. Do not pass a Git URL to that command. Approve
-the Codex package's hook definitions, start a new Codex thread, and verify
-/todo or Use $todo plus /handoff or Use $handoff. The marketplace's top-level
-name is smart-todo-flow, which is the name after @ in the install command.
-
-## Upgrading from the legacy layout
-
-The next major release is a breaking publication-layout migration. Old cached
-plugin copies may continue to work, but they do not switch to the isolated
-packages automatically.
-
-For Claude Code:
-
-1. Run claude plugin marketplace update smart-todo-flow.
-2. Remove the old installed copy through Claude's plugin manager and reinstall
-   smart-todo-flow@smart-todo-flow.
-3. Approve the Claude package hooks.
-4. Run /reload-plugins or open a new session and verify /todo and /handoff.
-
-For Codex:
-
-1. Update or freshly clone the repository at the stable local marketplace path.
-2. Refresh or re-add that local repository root as the marketplace.
-3. Remove the old installed copy and run
-   codex plugin add smart-todo-flow@smart-todo-flow again.
-4. Approve the Codex package hooks, open a new thread, and verify /todo or
-   Use $todo plus /handoff or Use $handoff.
-
-For reproducible deployments, checkout a reviewed tag or commit in the local
-clone after validating the upgrade rather than following a moving branch.
 
 ## Usage
 
-Start with /todo. The skill detects the durable state:
-
-- no TODO.md: propose a checklist from PLAN.md or the current request;
-- unresolved items: report progress and resume;
-- all items resolved: offer review, changelog, clear, commit, or a new round.
-
-Codex users can explicitly say Use $todo or Use $handoff if natural slash
-phrases are not picked up. Claude Code and Codex each ship the same local hook
-events for session context, changelog reminders, and TODO-status handling, but
-host UI exposure may differ.
-
-### Task states
-
-~~~markdown
-- [ ] Not started
-- [x] Done
-- [-] Blocked (reason noted inline)
-- [~] Skipped (reason noted inline)
-~~~
-
-### Common requests
-
 | Request | Result |
 |---------|--------|
-| /todo | Generate, inspect, or resume TODO.md |
-| /handoff | Generate HANDOFF.md for the next session |
-| next / continue | Execute the next actionable item |
-| finish all | Execute all remaining actionable items |
+| /todo or $todo | Generate, inspect, or resume TODO.md |
+| next / continue | Work on the next actionable item |
+| finish all | Work through all remaining actionable items |
 | do item 3 | Select a specific item |
-| item 3 is blocked because... | Record a blocked item and reason |
-| skip item 4 | Record a skipped item and reason |
-| insert a temp task: ... | Add an indented temporary sub-task |
-| clear todo | Clear TODO.md for a new round |
+| item 3 is blocked because... | Record a blocked item and its reason |
+| skip item 4 | Record a skipped item |
+| insert a temp task: ... | Add a temporary sub-task without losing the main line |
+| /handoff or $handoff | Prepare HANDOFF.md for the next session |
+| clear todo | Clear TODO.md after the user decides the round is finished |
+
+Task states:
+
+~~~markdown
+- [ ] Pending
+- [x] Done
+- [-] Blocked
+- [~] Skipped
+~~~
 
 ## Key behavior
 
 - PLAN.md is read-only to the skill.
-- TODO.md remains the durable execution source; Codex can mirror it into the
-  current session plan.
-- CHANGELOG.md is updated incrementally and adapts to the project's existing
-  format.
-- Git-aware suggestions never auto-complete TODO items.
-- Archive, clear, and commit are independent actions.
-- Git-dependent features are skipped gracefully outside Git repositories.
+- TODO.md is the durable execution state.
+- Each completed TODO item is recorded in CHANGELOG.md immediately.
+- Git-aware suggestions never mark items complete without confirmation.
+- Archive, clear, and commit are separate user-controlled actions.
+- Temporary tasks stay visually nested under the current main-line work.
 
 ## License
 

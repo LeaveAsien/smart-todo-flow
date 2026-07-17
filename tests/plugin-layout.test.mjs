@@ -44,6 +44,28 @@ test('published documentation does not advertise manual skill installation', () 
   }
 });
 
+test('published installation uses plugin marketplaces and includes agent prompts', () => {
+  const english = fs.readFileSync(at('README.md'), 'utf8');
+  const chinese = fs.readFileSync(at('README.zh-CN.md'), 'utf8');
+
+  for (const content of [english, chinese]) {
+    assert.match(content, /claude plugin install smart-todo-flow@smart-todo-flow/);
+    assert.match(
+      content,
+      /codex plugin marketplace add LeaveAsien\/smart-todo-flow --ref master/,
+    );
+    assert.match(content, /codex plugin add smart-todo-flow@smart-todo-flow/);
+    assert.doesNotMatch(content, /git clone/);
+  }
+
+  assert.match(english, /Copyable agent prompt/);
+  assert.match(chinese, /可复制给 Agent 的安装 Prompt/);
+  assert.equal((english.match(/Copyable agent prompt/g) || []).length, 1);
+  assert.equal((chinese.match(/可复制给 Agent 的安装 Prompt/g) || []).length, 1);
+  assert.doesNotMatch(english, /Upgrading from the legacy layout|For contributors/);
+  assert.doesNotMatch(chinese, /从旧布局升级|参与开发/);
+});
+
 test('marketplaces point to their isolated plugin packages', () => {
   assert.ok(
     fs.existsSync(at('.agents', 'plugins', 'marketplace.json')),
@@ -68,4 +90,26 @@ test('marketplaces point to their isolated plugin packages', () => {
     },
     category: 'Productivity',
   });
+});
+
+test('published packages use the 3.0.0 isolation release version', () => {
+  const claudeMarketplace = readJson('.claude-plugin', 'marketplace.json');
+  const claudeManifest = readJson(
+    'plugins',
+    'claude',
+    'smart-todo-flow',
+    '.claude-plugin',
+    'plugin.json',
+  );
+  const codexManifest = readJson(
+    'plugins',
+    'codex',
+    'smart-todo-flow',
+    '.codex-plugin',
+    'plugin.json',
+  );
+
+  assert.equal(claudeMarketplace.plugins[0].version, '3.0.0');
+  assert.equal(claudeManifest.version, '3.0.0');
+  assert.equal(codexManifest.version, '3.0.0');
 });
